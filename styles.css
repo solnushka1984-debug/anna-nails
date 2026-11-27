@@ -1,0 +1,449 @@
+/* =====================================================================
+   ЦВЕТА И ОФОРМЛЕНИЕ
+   ---------------------------------------------------------------------
+   Вся палитра собрана в самом начале, в блоке :root. Захотите другой
+   оттенок — меняете одно значение и он меняется на всём сайте.
+   ===================================================================== */
+
+:root {
+  /* нежная палитра: розовое, бежевое, золотое */
+  --rose:        #f4cdd6;  /* основной розовый */
+  --rose-deep:   #d98ea0;  /* розовый поярче (кнопки, подчёркивания) */
+  --rose-soft:   #fdf1f4;  /* самый светлый розовый — фон блоков */
+  --beige:       #f6efe7;  /* бежевый фон */
+  --beige-deep:  #e7d9c9;  /* бежевый потемнее — рамки */
+  --gold:        #c9a227;  /* золото */
+  --gold-soft:   #e8d9a8;  /* светлое золото */
+  --ink:         #453b3b;  /* основной текст — тёплый тёмно-коричневый */
+  --ink-soft:    #7d6c6c;  /* второстепенный текст */
+  --white:       #ffffff;
+
+  --radius: 18px;          /* скругление углов */
+  --shadow: 0 8px 24px rgba(120, 80, 90, 0.12);
+
+  /* крупный базовый размер шрифта: на телефоне читают с расстояния */
+  --fs: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }   /* плавный переезд к блоку по кнопке */
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--fs);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Заголовки — красивым «книжным» шрифтом, который уже есть в системе */
+h1, h2, h3, .logo {
+  font-family: Georgia, "Times New Roman", "Playfair Display", serif;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 .5em;
+}
+
+h1 { font-size: clamp(2.2rem, 8vw, 4rem); }      /* clamp = само подстраивается под экран */
+h2 { font-size: clamp(1.7rem, 5.5vw, 2.6rem); text-align: center; }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1em; }
+img { max-width: 100%; display: block; }
+a { color: var(--rose-deep); }
+
+/* ---------------------------------------------------------------
+   ШАПКА
+   --------------------------------------------------------------- */
+.hero {
+  background:
+    radial-gradient(1000px 500px at 85% -10%, rgba(232, 217, 168, .55), transparent 60%),
+    linear-gradient(160deg, var(--rose-soft) 0%, var(--beige) 100%);
+  padding: 48px 20px 56px;
+  text-align: center;
+  border-bottom: 1px solid var(--beige-deep);
+}
+.hero-inner { max-width: 760px; margin: 0 auto; }
+.logo {
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  font-size: .95rem;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.hero-sub {
+  font-size: clamp(1.15rem, 4vw, 1.5rem);
+  color: var(--rose-deep);
+  letter-spacing: .06em;
+  margin-bottom: 6px;
+}
+.hero-tag { color: var(--ink-soft); margin-bottom: 26px; }
+.hero-addr { color: var(--ink-soft); font-size: .95rem; margin: 18px 0 0; }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------
+   КНОПКИ — заведомо «пальцевого» размера: не меньше 52 px по высоте
+   --------------------------------------------------------------- */
+.btn {
+  --btn-min: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--btn-min);
+  padding: 14px 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;          /* форма таблетки */
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(.97); }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--rose-deep), #e7b09a);
+  color: var(--white);
+  box-shadow: 0 6px 18px rgba(217, 142, 160, .45);
+}
+.btn-gold:hover { box-shadow: 0 10px 26px rgba(217, 142, 160, .55); }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, .7);
+  border-color: var(--beige-deep);
+  color: var(--ink);
+}
+.btn-telegram {
+  background: var(--white);
+  border-color: var(--gold);
+  color: #1d7bd0;
+}
+.btn-block { width: 100%; margin-top: 6px; }
+
+/* ---------------------------------------------------------------
+   МЕНЮ — на телефоне прокручивается пальцем вбок
+   --------------------------------------------------------------- */
+.nav {
+  position: sticky;                 /* прилипает к верху при прокрутке */
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--beige-deep);
+  -webkit-overflow-scrolling: touch;
+}
+.nav a {
+  flex: 0 0 auto;
+  padding: 12px 18px;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1rem;
+  white-space: nowrap;              /* название не переносится на две строки */
+}
+.nav a:hover { background: var(--rose-soft); }
+.nav .nav-cta {
+  background: var(--rose-deep);
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------
+   ОБЩИЕ БЛОКИ
+   --------------------------------------------------------------- */
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 20px;
+  scroll-margin-top: 76px;   /* чтобы липкое меню не закрывало заголовок блока */
+}
+.section-alt {
+  max-width: none;
+  background: linear-gradient(180deg, var(--rose-soft), var(--beige));
+}
+.section-alt > * { max-width: 1080px; margin-left: auto; margin-right: auto; }
+.section-sub { text-align: center; color: var(--ink-soft); margin: -12px 0 30px; }
+.note { text-align: center; color: var(--ink-soft); font-size: .95rem; margin-top: 24px; }
+.muted { color: var(--ink-soft); }
+
+h2 { position: relative; padding-bottom: 18px; margin-bottom: 34px; }
+h2::after {                 /* золотая черточка под заголовком */
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 72px; height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ---------------------------------------------------------------
+   ОБО МНЕ
+   --------------------------------------------------------------- */
+.about { display: grid; gap: 28px; }
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;           /* держим пропорцию портрета */
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 6px solid var(--white);
+}
+.about-text p { color: var(--ink); }
+.facts {
+  list-style: none;
+  padding: 0; margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.facts li {
+  background: var(--rose-soft);
+  border: 1px solid var(--beige-deep);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+.facts b { display: block; font-size: 1.35rem; color: var(--rose-deep); }
+.facts span { font-size: .9rem; color: var(--ink-soft); }
+
+/* ---------------------------------------------------------------
+   УСЛУГИ
+   --------------------------------------------------------------- */
+.cards { display: grid; gap: 16px; }
+.card {
+  background: var(--white);
+  border: 1px solid var(--beige-deep);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.card .price {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.card .desc { color: var(--ink-soft); font-size: .98rem; margin: 0; }
+.card .time { font-size: .88rem; color: var(--ink-soft); }
+.card .pick {
+  margin-top: 10px;
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--rose-deep);
+  background: var(--white);
+  color: var(--rose-deep);
+  border-radius: 999px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.card .pick:hover { background: var(--rose-soft); }
+
+/* ---------------------------------------------------------------
+   ГАЛЕРЕЯ
+   --------------------------------------------------------------- */
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.shot {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--beige);
+  border: 1px solid var(--beige-deep);
+  box-shadow: var(--shadow);
+}
+.shot img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.shot:hover img { transform: scale(1.05); }
+.shot figcaption {
+  padding: 12px 14px;
+  font-size: .95rem;
+  color: var(--ink-soft);
+  text-align: center;
+  background: var(--white);
+}
+
+/* ---------------------------------------------------------------
+   ОТЗЫВЫ
+   --------------------------------------------------------------- */
+.reviews { display: grid; gap: 16px; }
+.review {
+  background: var(--white);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--rose-deep);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.review .who {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 600; margin-bottom: 8px;
+}
+.review .avatar {
+  width: 44px; height: 44px; flex: 0 0 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--gold-soft));
+  color: var(--white);
+  display: grid; place-items: center;
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+}
+.review .stars { color: var(--gold); letter-spacing: 2px; }
+.review p { margin: 0; color: var(--ink); }
+
+/* ---------------------------------------------------------------
+   ФОРМА
+   --------------------------------------------------------------- */
+.form {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--white);
+  border: 1px solid var(--beige-deep);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 20px;
+  display: grid;
+  gap: 18px;
+}
+.field { display: grid; gap: 8px; }
+.field-name { font-weight: 600; font-size: 1rem; }
+.field-row { display: grid; gap: 18px; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 54px;              /* поле = высота пальца */
+  padding: 14px 16px;
+  font-size: 1.05rem;            /* 16+ px — браузер на телефоне не «зумит» при вводе */
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--beige);
+  border: 2px solid var(--beige-deep);
+  border-radius: 14px;
+  appearance: none;
+}
+textarea { min-height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--rose-deep);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(217, 142, 160, .18);
+}
+select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' stroke='%23d98ea0' stroke-width='2' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  padding-right: 44px;
+}
+input.invalid, select.invalid { border-color: #c94f4f; background: #fff4f4; }
+.error { color: #c94f4f; font-size: .9rem; min-height: 1.1em; margin: 0; }
+
+.thanks {
+  background: var(--rose-soft);
+  border: 2px solid var(--gold-soft);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  font-weight: 600;
+  margin: 0;
+}
+.hint { font-size: .85rem; color: var(--ink-soft); text-align: center; margin: 0; }
+
+/* ---------------------------------------------------------------
+   ФУТЕР
+   --------------------------------------------------------------- */
+.footer {
+  background: linear-gradient(180deg, var(--beige), var(--rose-soft));
+  border-top: 1px solid var(--beige-deep);
+  padding: 44px 20px 30px;
+  text-align: center;
+}
+.footer-grid {
+  max-width: 1080px;
+  margin: 0 auto 26px;
+  display: grid;
+  gap: 24px;
+  text-align: center;
+}
+.footer-title { font-family: Georgia, serif; font-size: 1.15rem; color: var(--rose-deep); }
+.footer p { margin-bottom: 6px; }
+.footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold-soft); }
+.social { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.social a {
+  display: inline-flex; align-items: center;
+  min-height: 48px; padding: 8px 18px;
+  background: var(--white);
+  border: 1px solid var(--beige-deep);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.social a:hover { border-color: var(--rose-deep); }
+.copy { color: var(--ink-soft); font-size: .88rem; margin-top: 18px; }
+.to-top {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--white);
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------
+   БОЛЬШИЕ ЭКРАНЫ (планшет, компьютер)
+   --------------------------------------------------------------- */
+@media (min-width: 640px) {
+  .facts { grid-template-columns: repeat(4, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .reviews { grid-template-columns: repeat(3, 1fr); }
+  .field-row { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: repeat(3, 1fr); text-align: left; }
+  .social { justify-content: flex-start; }
+}
+
+@media (min-width: 900px) {
+  .about { grid-template-columns: 380px 1fr; align-items: center; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .hero { padding: 90px 24px 100px; }
+}
+
+/* ---------------------------------------------------------------
+   ОЧЕНЬ МАЛЕНЬКИЕ ТЕЛЕФОНЫ
+   --------------------------------------------------------------- */
+@media (max-width: 360px) {
+  :root { --fs: 17px; }
+  .hero-actions .btn { width: 100%; }
+}
+
+/* ---------------------------------------------------------------
+   ПОЖИЛЫМ И СЛАБОВИДЯЩИМ: если в системе включён крупный шрифт —
+   подстраиваемся, а не ломаем вёрстку
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .shot img, .btn { transition: none; }
+}

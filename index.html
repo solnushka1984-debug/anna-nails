@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Мастер маникюра Анна: маникюр, педикюр, наращивание. Запись онлайн.">
+  <title>Anna nails — мастер маникюра</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ ШАПКА ============ -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <p class="logo" data-bind="header.logo">Anna nails</p>
+      <h1 data-bind="header.title">Анна Соколова</h1>
+      <p class="hero-sub" data-bind="header.subtitle">маникюр, педикюр, наращивание</p>
+      <p class="hero-tag" data-bind="header.tagline"></p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#booking" data-bind="header.button">Записаться</a>
+        <a class="btn btn-ghost" id="headerPhone" href="tel:" data-bind="header.phoneText"></a>
+      </div>
+      <p class="hero-addr" data-bind="header.addressShort"></p>
+    </div>
+  </header>
+
+  <!-- ============ МЕНЮ (липкое, удобно на телефоне) ============ -->
+  <nav class="nav" aria-label="Разделы сайта">
+    <a href="#about">Обо мне</a>
+    <a href="#services">Цены</a>
+    <a href="#gallery">Работы</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#booking" class="nav-cta">Записаться</a>
+  </nav>
+
+  <main>
+
+    <!-- ============ ОБО МНЕ ============ -->
+    <section class="section" id="about">
+      <h2 data-bind="about.title">Обо мне</h2>
+      <div class="about">
+        <div class="about-photo">
+          <img id="aboutPhoto" src="images/foto-mastera.svg" alt="Фото мастера">
+        </div>
+        <div class="about-text">
+          <div id="aboutParagraphs"></div>
+          <ul class="facts" id="aboutFacts"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ УСЛУГИ И ЦЕНЫ ============ -->
+    <section class="section section-alt" id="services">
+      <h2 data-bind="services.title">Услуги и цены</h2>
+      <div class="cards" id="serviceCards"></div>
+      <p class="note" data-bind="services.note"></p>
+    </section>
+
+    <!-- ============ ГАЛЕРЕЯ ============ -->
+    <section class="section" id="gallery">
+      <h2 data-bind="gallery.title">Мои работы</h2>
+      <p class="section-sub" data-bind="gallery.subtitle"></p>
+      <div class="grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- ============ ОТЗЫВЫ ============ -->
+    <section class="section section-alt" id="reviews">
+      <h2 data-bind="reviews.title">Отзывы клиентов</h2>
+      <div class="reviews" id="reviewCards"></div>
+    </section>
+
+    <!-- ============ ФОРМА ЗАПИСИ ============ -->
+    <section class="section" id="booking">
+      <h2 data-bind="booking.title">Запись на маникюр</h2>
+      <p class="section-sub" data-bind="booking.subtitle"></p>
+
+      <form class="form" id="bookingForm" novalidate>
+        <label class="field">
+          <span class="field-name">Ваше имя</span>
+          <input type="text" name="name" id="fName" autocomplete="name"
+                 placeholder="Например, Катя" required>
+          <small class="error" data-error="name"></small>
+        </label>
+
+        <label class="field">
+          <span class="field-name">Телефон</span>
+          <input type="tel" name="phone" id="fPhone" autocomplete="tel"
+                 inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+          <small class="error" data-error="phone"></small>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-name">Желаемая дата</span>
+            <input type="date" name="date" id="fDate" required>
+            <small class="error" data-error="date"></small>
+          </label>
+
+          <label class="field">
+            <span class="field-name">Время</span>
+            <input type="time" name="time" id="fTime"
+                   min="10:00" max="20:00" step="900" required>
+            <small class="error" data-error="time"></small>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-name">Услуга</span>
+          <select name="service" id="fService" required>
+            <option value="">— выберите услугу —</option>
+          </select>
+          <small class="error" data-error="service"></small>
+        </label>
+
+        <label class="field">
+          <span class="field-name">Комментарий (не обязательно)</span>
+          <textarea name="comment" id="fComment" rows="3"
+                    placeholder="Например: нужна коррекция, длина 2 см"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-gold btn-block" id="submitBtn">
+          Отправить заявку
+        </button>
+
+        <a class="btn btn-telegram btn-block" id="telegramBtn"
+           href="https://t.me/anna_nails" target="_blank" rel="noopener">
+          ✈ Записаться в Telegram
+        </a>
+
+        <p class="thanks" id="thanksBox" hidden></p>
+        <p class="hint">Заявка сохраняется в этом телефоне или компьютере.
+          Посмотреть все заявки: <a href="zayavki.html">zayavki.html</a></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ============ ФУТЕР ============ -->
+  <footer class="footer" id="contacts">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-title" data-bind="footer.studio"></p>
+        <p data-bind="footer.address"></p>
+        <p class="muted" data-bind="footer.hours"></p>
+      </div>
+      <div>
+        <p class="footer-title">Связь</p>
+        <p><a id="footerPhone" href="tel:">+7 (999) 123-45-67</a></p>
+        <p><a id="footerMail" href="">—</a></p>
+      </div>
+      <div>
+        <p class="footer-title">Соцсети</p>
+        <ul class="social" id="socialList"></ul>
+      </div>
+    </div>
+    <p class="copy" data-bind="footer.copyright"></p>
+    <a class="to-top" href="#top">Наверх ↑</a>
+  </footer>
+
+  <noscript>
+    <p style="padding:20px;text-align:center">
+      Для работы сайта нужно включить JavaScript в браузере.
+    </p>
+  </noscript>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
